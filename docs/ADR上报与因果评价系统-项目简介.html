@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="docx-page-size" content="A4">
+<title>ADR上报与因果评价系统-项目简介</title>
+<style>
+  body { font-family: "宋体", SimSun, serif; font-size: 12pt; line-height: 1.6; color: #222; }
+</style>
+</head>
+<body>
+
+<h1 style="font-family: '黑体', SimHei, sans-serif; font-size: 20pt; text-align: center; margin: 0 0 6pt 0;">药物不良反应（ADR）上报与因果评价系统</h1>
+<p style="font-family: '宋体', SimSun, serif; font-size: 10.5pt; text-align: center; color: #666; margin: 0 0 16pt 0;">—— 计算机网络课程设计 · 三人小组项目简介 ——</p>
+
+<h2 style="font-family: '黑体', SimHei, sans-serif; font-size: 14pt; margin: 14pt 0 6pt 0;">一、我们要做什么</h2>
+<p style="font-family: '宋体', SimSun, serif; font-size: 12pt; line-height: 1.7; margin: 0 0 8pt 0;">我们计划做一个<strong>可公开访问的 B/S 架构小系统</strong>，把"疑似药物不良反应事件"从上报、评价到统计的全流程搬到线上。核心亮点是：用国际通用的 <strong>Naranjo 因果评价量表</strong>，把"这个不良反应是不是药物引起的"这种主观判断，变成一套可计算、可复核的标准化评分，最后汇聚成有业务价值的统计报表。</p>
+<p style="font-family: '宋体', SimSun, serif; font-size: 12pt; line-height: 1.7; margin: 0 0 8pt 0;">简单说：药师上报一例反应 → 系统按 10 道标准问题自动打分 → 判定为"肯定 / 很可能 / 可能 / 可疑"四级 → 数据沉淀成报表，用于发现用药安全风险。这既贴合我们的专业背景，也完全满足老师"前端+服务端+数据库、功能≥3 项"的硬要求。</p>
+
+<h2 style="font-family: '黑体', SimHei, sans-serif; font-size: 14pt; margin: 14pt 0 6pt 0;">二、四个核心功能</h2>
+<table style="border-collapse: collapse; width: 100%; font-family: '宋体', SimSun, serif; font-size: 12pt;">
+  <tr>
+    <td style="border: 0.5px solid #999; padding: 6pt 8pt; width: 22%; background: #f2f2f2;"><strong>1. 事件上报</strong></td>
+    <td style="border: 0.5px solid #999; padding: 6pt 8pt;">录入患者（脱敏）、怀疑药品、不良反应表现、发生时间、处置情况等。</td>
+  </tr>
+  <tr>
+    <td style="border: 0.5px solid #999; padding: 6pt 8pt; background: #f2f2f2;"><strong>2. 自动因果评价</strong></td>
+    <td style="border: 0.5px solid #999; padding: 6pt 8pt;">按 Naranjo 量表 10 道题计分（+2/+1/0/−1），总分 −4~13，自动落入四级判定。</td>
+  </tr>
+  <tr>
+    <td style="border: 0.5px solid #999; padding: 6pt 8pt; background: #f2f2f2;"><strong>3. 评价记录追溯</strong></td>
+    <td style="border: 0.5px solid #999; padding: 6pt 8pt;">保存每道题答案、评分人、时间，形成不可篡改的关键操作日志。</td>
+  </tr>
+  <tr>
+    <td style="border: 0.5px solid #999; padding: 6pt 8pt; background: #f2f2f2;"><strong>4. 统计报表</strong></td>
+    <td style="border: 0.5px solid #999; padding: 6pt 8pt;">按药品/级别/时间多维统计，图表展示，支持药品风险排序与安全信号发现。</td>
+  </tr>
+</table>
+
+<h2 style="font-family: '黑体', SimHei, sans-serif; font-size: 14pt; margin: 14pt 0 6pt 0;">三、技术栈（暂定）</h2>
+<p style="font-family: '宋体', SimSun, serif; font-size: 12pt; line-height: 1.7; margin: 0 0 8pt 0;">前端 Vue/React + 后端 SpringBoot/Flask + MySQL，标准前后端分离；部署在<strong>阿里云 ECS</strong>，配 VPC、安全组、弹性公网 IP，用 nginx + 免费 SSL 证书启用 HTTPS，并绑定一个域名。这套组合正好命中老师评分里权重最高的云配置与安全部分。</p>
+
+<h2 style="font-family: '黑体', SimHei, sans-serif; font-size: 14pt; margin: 14pt 0 6pt 0;">四、三人分工建议（可讨论调整）</h2>
+<table style="border-collapse: collapse; width: 100%; font-family: '宋体', SimSun, serif; font-size: 12pt;">
+  <tr>
+    <td style="border: 0.5px solid #999; padding: 6pt 8pt; width: 26%; background: #f2f2f2;"><strong>后端开发</strong></td>
+    <td style="border: 0.5px solid #999; padding: 6pt 8pt;">数据库表设计、接口开发、Naranjo 评分规则引擎、用户密码加盐哈希。</td>
+  </tr>
+  <tr>
+    <td style="border: 0.5px solid #999; padding: 6pt 8pt; background: #f2f2f2;"><strong>前端开发</strong></td>
+    <td style="border: 0.5px solid #999; padding: 6pt 8pt;">上报/评价/报表页面、ECharts 图表、表单校验与交互。</td>
+  </tr>
+  <tr>
+    <td style="border: 0.5px solid #999; padding: 6pt 8pt; background: #f2f2f2;"><strong>运维 + 文档</strong></td>
+    <td style="border: 0.5px solid #999; padding: 6pt 8pt;">阿里云部署与安全加固、域名与证书、Git 分支管理、项目报告与证据截图。</td>
+  </tr>
+</table>
+<p style="font-family: '宋体', SimSun, serif; font-size: 10.5pt; color: #666; margin: 6pt 0 0 0;">说明：云上安全配置与日志备份占分最重（约 25 分），建议由一人主责、三人配合，不要都堆在业务功能上。</p>
+
+<h2 style="font-family: '黑体', SimHei, sans-serif; font-size: 14pt; margin: 14pt 0 6pt 0;">五、时间线（共 2 周）</h2>
+<p style="font-family: '宋体', SimSun, serif; font-size: 12pt; line-height: 1.7; margin: 0 0 8pt 0;"><strong>第 1 周：</strong>选题分工、建 Git 仓库（master/dev 分支）、数据库设计、功能开发，跑通可运行的最小版本。</p>
+<p style="font-family: '宋体', SimSun, serif; font-size: 12pt; line-height: 1.7; margin: 0 0 8pt 0;"><strong>第 2 周：</strong>云端部署、配置 HTTPS、安全加固、日志与每日备份（含一次恢复演练）、域名解析、联调、报告与 5–8 分钟演示视频。</p>
+
+<h2 style="font-family: '黑体', SimHei, sans-serif; font-size: 14pt; margin: 14pt 0 6pt 0;">六、几条必须注意的红线</h2>
+<p style="font-family: '宋体', SimSun, serif; font-size: 12pt; line-height: 1.7; margin: 0 0 4pt 0;">• <strong>禁用真实患者数据</strong>，示例数据一律模拟或脱敏；</p>
+<p style="font-family: '宋体', SimSun, serif; font-size: 12pt; line-height: 1.7; margin: 0 0 4pt 0;">• <strong>Git 提交写清改动内容</strong>，禁止 "update / fix" 一类空泛信息，功能在 dev 分支开发；</p>
+<p style="font-family: '宋体', SimSun, serif; font-size: 12pt; line-height: 1.7; margin: 0 0 4pt 0;">• <strong>AI 辅助编码须在报告中说明使用范围</strong>；引用开源代码须注明仓库、作者与许可证；</p>
+<p style="font-family: '宋体', SimSun, serif; font-size: 12pt; line-height: 1.7; margin: 0 0 8pt 0;">• <strong>云资源按量付费</strong>，实验结束及时释放，费用控制在课程额度内。</p>
+
+<p style="font-family: '宋体', SimSun, serif; font-size: 10.5pt; color: #666; text-align: center; margin: 18pt 0 0 0;">大家先看一遍，有想法或分工偏好随时提议，我们再定最终版。</p>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+# 自签名证书配置模板（对应清单第 6.1 步）
+# 使用方法：复制到 /etc/nginx/cert/san.cnf，把 <公网IP> 替换为 EIP
+# 关键：SAN 必须用 IP: 前缀写公网 EIP，否则浏览器报 ERR_CERT_COMMON_NAME_INVALID
+
+[req]
+default_bits       = 2048
+prompt             = no
+default_md         = sha256
+distinguished_name = dn
+x509_extensions    = v3_req
+
+[dn]
+C  = CN
+ST = Zhejiang
+L  = Hangzhou
+O  = ADR-Lab
+CN = ADR-System
+
+[v3_req]
+subjectAltName = IP:<公网IP>,IP:127.0.0.1
+keyUsage       = digitalSignature, keyEncipherment
+extendedKeyUsage = serverAuth
+
+# 生成命令：
+# sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+#   -keyout server.key -out server.crt -config san.cnf
+# sudo chmod 600 server.key
+# 验证：openssl x509 -in server.crt -text -noout | grep -A1 "Subject Alternative Name"

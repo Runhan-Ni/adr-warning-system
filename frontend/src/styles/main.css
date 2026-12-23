@@ -1,0 +1,105 @@
+/* ============================================================
+   ADR 系统 · 全局设计系统
+   基调：专业、克制、医疗数据感。浅色背景 + 青绿主色。
+   ============================================================ */
+:root {
+  --brand: #0d9488;          /* 主色：青绿 */
+  --brand-dark: #0f766e;
+  --brand-light: #ccfbf1;
+  --brand-50: #f0fdfa;
+  --ink: #1f2937;
+  --ink-2: #4b5563;
+  --ink-3: #6b7280;
+  --line: #e5e7eb;
+  --bg: #f4f7f8;
+  --card: #ffffff;
+  --danger: #d92d20;
+  --warning: #e07b16;
+  --ok: #0d9488;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 1px 3px rgba(16, 24, 40, .06);
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+html, body, #app { height: 100%; margin: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+
+/* Element Plus 主题覆写 */
+:root {
+  --el-color-primary: #0d9488;
+  --el-color-primary-light-3: #5eb8ae;
+  --el-color-primary-light-5: #86cbc3;
+  --el-color-primary-light-7: #afded9;
+  --el-color-primary-light-8: #cceae6;
+  --el-color-primary-light-9: #e6f5f3;
+  --el-color-primary-dark-2: #0f766e;
+  --el-border-radius-base: 8px;
+  --el-font-size-base: 14px;
+}
+
+/* ---------- 通用卡片 ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.card-pad { padding: 20px 22px; }
+
+.page-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 16px; margin-bottom: 20px;
+}
+.page-title { font-size: 20px; font-weight: 700; color: var(--ink); margin: 0 0 4px; }
+.page-sub { font-size: 13px; color: var(--ink-3); margin: 0; }
+
+/* ---------- 分级徽章 ---------- */
+.grade-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 2px 9px; border-radius: 20px; font-size: 12px; font-weight: 600;
+  line-height: 20px; white-space: nowrap;
+}
+.grade-1 { background: #fef3f2; color: #d92d20; }
+.grade-2 { background: #fff6ed; color: #c2670a; }
+.grade-3 { background: #fef9eb; color: #a8791c; }
+.grade-4 { background: #f3f4f6; color: #6b7280; }
+.grade-none { background: #f9fafb; color: #9ca3af; }
+.grade-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* ---------- 工具 ---------- */
+.muted { color: var(--ink-3); }
+.mono { font-variant-numeric: tabular-nums; font-family: 'SF Mono', Consolas, monospace; }
+.text-right { text-align: right; }
+.full { width: 100%; }
+
+/* 空状态 / 加载占位 */
+.state-box { padding: 56px 20px; text-align: center; color: var(--ink-3); }
+.state-box .state-title { margin-top: 12px; font-size: 14px; }
+
+/* 业务解读条 */
+.insight {
+  display: flex; align-items: flex-start; gap: 8px;
+  margin-top: 12px; padding: 9px 12px; border-radius: 7px;
+  background: var(--brand-50); color: var(--brand-dark);
+  font-size: 12px; line-height: 1.6;
+}
+.insight .insight-icon { flex: none; font-size: 13px; }
+
+/* 演示模式提示条 */
+.demo-banner {
+  background: linear-gradient(90deg, #fff8e6, #fffaef);
+  border-bottom: 1px solid #fde9b8;
+  color: #92610b; font-size: 12px; padding: 6px 20px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #9ca3af; }

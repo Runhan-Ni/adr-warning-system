@@ -1,0 +1,16 @@
+# 日志轮转配置（对应清单第 7 步）
+# 部署位置：/etc/logrotate.d/adr
+# 调试：sudo logrotate -d /etc/logrotate.d/adr
+
+/var/log/nginx/adr_*.log /home/user/adr-backend/gunicorn.log {
+    daily
+    rotate 14           # 保留 14 天
+    compress
+    missingok
+    notifempty
+    create 0640 www-data adm
+    sharedscripts
+    postrotate
+        systemctl reload nginx >/dev/null 2>&1 || true
+    endscript
+}

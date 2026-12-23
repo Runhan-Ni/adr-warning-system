@@ -1,0 +1,14 @@
+#!/bin/bash
+# 每日数据库备份到 OSS（对应清单第 8 步）
+# 部署位置：/home/user/backup.sh
+# 前置：安装 ossutil 并配置 AccessKey（凭证不要写进本文件，用 ossutil config）
+# 定时：crontab -e 加一行  0 2 * * * /bin/bash /home/user/backup.sh >> /home/user/backup.log 2>&1
+
+set -e
+DATE=$(date +%F)
+# 替换 '强口令' 为实际 MySQL 密码；端口按清单改为 3307
+mysqldump -u root -p'强口令' -P 3307 adr_system > /tmp/adr_$DATE.sql
+gzip /tmp/adr_$DATE.sql
+ossutil cp /tmp/adr_$DATE.sql.gz oss://你的bucket/backup/
+rm -f /tmp/adr_$DATE.sql.gz
+echo "$(date) backup ok: adr_$DATE.sql.gz"
